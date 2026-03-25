@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تواصل عن بُعد — طقوس تعزيز لعائلات المحاربين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-y:auto;-webkit-overflow-scrolling:touch;height:auto;min-height:100%}
+body{font-family:'Cairo',sans-serif;direction:rtl;color:#3D2E1F;overflow-x:hidden;overflow-y:auto;min-height:100%;height:auto;background:#FDF8F0;}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:rgba(140,110,70,0.2);border-radius:4px}
+:root{--sand:#FDF8F0;--gold:#C8975F;--gold-light:#E8D4B0;--terra:#A67B5B;--deep:#5C3D2E;--olive:#7A8B5A;--sky:#7BA5C2;--rose:#C28B7A;--plum:#8B7BA5;--ember:#D4915A;--text:#3D2E1F;--text-soft:#7A6B5A;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:0.4}50%{opacity:0.8}}
+@keyframes warmPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,151,95,0.25)}50%{box-shadow:0 0 0 16px rgba(200,151,95,0)}}
+@keyframes candleFlicker{0%,100%{transform:scaleY(1) scaleX(1)}25%{transform:scaleY(1.1) scaleX(0.95)}50%{transform:scaleY(0.95) scaleX(1.05)}75%{transform:scaleY(1.05) scaleX(0.97)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.warm-glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,151,95,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;animation:glow 10s ease-in-out infinite;}
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.hero{padding:44px 24px 32px;text-align:center;background:linear-gradient(180deg,rgba(200,151,95,0.08) 0%,transparent 100%);position:relative;}
+.hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);}
+.hero-icon{font-size:48px;margin-bottom:12px;display:inline-block;animation:float 5s ease-in-out infinite;}
+.hero h1{font-family:'Cairo',sans-serif;font-size:30px;font-weight:700;color:var(--deep);margin-bottom:8px;line-height:1.4;}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--text-soft);font-size:15px;font-weight:300;line-height:1.8;max-width:360px;margin:0 auto;}
+.nav{display:flex;gap:8px;padding:6px 16px 20px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:100;background:linear-gradient(180deg,var(--sand) 60%,transparent);padding-top:12px;}
+.pill{border-radius:20px;padding:8px 16px;font-size:12px;font-family:'Cairo',sans-serif;cursor:pointer;transition:all 0.25s ease;outline:none;white-space:nowrap;border:1px solid;-webkit-tap-highlight-color:transparent;}
+.pill:active{transform:scale(0.95)}
+.pill-share{background:rgba(122,139,90,0.1);border-color:rgba(122,139,90,0.25);color:var(--olive)}
+.pill-fav{background:rgba(200,151,95,0.1);border-color:rgba(200,151,95,0.25);color:var(--gold)}
+.pill-fav.on{background:rgba(200,151,95,0.2);border-color:var(--gold)}
+.sec-title{text-align:center;padding:28px 24px 20px;position:relative;}
+.sec-title h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:600;color:var(--deep);margin-bottom:6px;}
+.sec-title p{color:var(--text-soft);font-size:13px;line-height:1.6}
+.sec-title .line{width:40px;height:2px;background:var(--gold-light);margin:12px auto 0;border-radius:2px;}
+.time-tabs{display:flex;gap:0;margin:0 24px 20px;border-radius:14px;overflow:hidden;border:1px solid rgba(200,151,95,0.15);background:rgba(200,151,95,0.04);}
+.t-tab{flex:1;padding:12px 8px;text-align:center;font-size:13px;font-family:'Cairo',sans-serif;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text-soft);transition:all 0.3s ease;outline:none;-webkit-tap-highlight-color:transparent;}
+.t-tab .t-icon{font-size:20px;display:block;margin-bottom:4px}
+.t-tab.active{background:var(--gold);color:#fff;font-weight:600}
+.t-tab.active .t-icon{animation:float 3s ease-in-out infinite}
+.rituals{padding:0 16px 12px;max-width:580px;margin:0 auto;width:100%}
+.rit-card{background:#fff;border-radius:18px;padding:22px 20px;margin-bottom:14px;border:1px solid rgba(200,151,95,0.1);box-shadow:0 2px 12px rgba(92,61,46,0.04);cursor:pointer;transition:all 0.3s ease;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;}
+.rit-card:active{transform:scale(0.985)}
+.rit-card.open{border-color:rgba(200,151,95,0.25);box-shadow:0 4px 24px rgba(92,61,46,0.08);}
+.rit-card .accent{position:absolute;top:0;right:0;bottom:0;width:4px;opacity:0;transition:opacity 0.3s;border-radius:0 4px 4px 0;}
+.rit-card.open .accent{opacity:1}
+.rit-top{display:flex;gap:14px;align-items:flex-start}
+.rit-emoji{font-size:32px;flex-shrink:0;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;}
+.rit-info{flex:1;min-width:0}
+.rit-name{font-family:'Cairo',sans-serif;font-size:17px;font-weight:600;color:var(--deep);margin-bottom:4px;line-height:1.5;}
+.rit-sub{font-size:13px;color:var(--text-soft);line-height:1.5}
+.rit-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rit-tag{font-size:10px;padding:3px 9px;border-radius:8px;background:rgba(200,151,95,0.08);color:var(--terra);font-weight:500;}
+.rit-body{display:none;margin-top:18px;padding-top:18px;border-top:1px solid rgba(200,151,95,0.1);animation:fadeIn 0.35s ease;}
+.rit-card.open .rit-body{display:block}
+.rit-steps{list-style:none;padding:0}
+.rit-steps li{padding:10px 0;font-size:14px;line-height:1.8;color:var(--text);display:flex;gap:12px;align-items:flex-start;}
+.rit-steps li:not(:last-child){border-bottom:1px dashed rgba(200,151,95,0.1)}
+.step-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.step-txt{flex:1}
+.rit-quote{margin-top:16px;padding:16px 18px;background:linear-gradient(135deg,rgba(200,151,95,0.06),rgba(200,151,95,0.02));border-radius:12px;border-right:3px solid var(--gold-light);font-family:'Cairo',sans-serif;font-size:15px;color:var(--terra);line-height:1.8;font-style:italic;}
+.rit-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.rit-actions button{border-radius:10px;padding:8px 16px;font-size:12px;font-family:'Cairo',sans-serif;cursor:pointer;outline:none;transition:all 0.2s;border:1px solid rgba(200,151,95,0.2);background:rgba(200,151,95,0.06);color:var(--terra);}
+.rit-actions button:active{transform:scale(0.95)}
+.rit-actions button.saved{background:rgba(200,151,95,0.15);border-color:var(--gold);color:var(--gold)}
+.candle-section{text-align:center;padding:36px 24px;margin:12px 16px 24px;background:linear-gradient(170deg,#2C2218 0%,#1A140E 100%);border-radius:24px;position:relative;overflow:hidden;}
+.candle-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,180,60,0.08) 0%,transparent 60%);}
+.candle-wrap{position:relative;z-index:1}
+.candle-emoji{font-size:64px;display:inline-block;animation:candleFlicker 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,180,60,0.4));}
+.candle-title{font-family:'Cairo',sans-serif;font-size:20px;color:#F5E6C8;margin:16px 0 8px;font-weight:600;}
+.candle-desc{color:rgba(245,230,200,0.6);font-size:13px;line-height:1.7;max-width:320px;margin:0 auto 20px;}
+.candle-btn{background:linear-gradient(135deg,var(--gold),var(--ember));border:none;border-radius:14px;padding:14px 32px;color:#fff;font-size:15px;font-family:'Cairo',sans-serif;font-weight:600;cursor:pointer;outline:none;transition:all 0.3s;box-shadow:0 4px 20px rgba(200,151,95,0.3);}
+.candle-btn:active{transform:scale(0.96)}
+.candle-btn.lit{animation:warmPulse 2s ease-in-out infinite}
+.candle-timer{color:rgba(245,230,200,0.5);font-size:13px;margin-top:14px;}
+.hug-section{text-align:center;padding:32px 24px;margin:0 16px 24px;background:linear-gradient(135deg,rgba(194,139,122,0.08),rgba(139,123,165,0.06));border-radius:20px;border:1px solid rgba(194,139,122,0.12);}
+.hug-heart{font-size:56px;display:inline-block;cursor:pointer;transition:transform 0.15s;}
+.hug-heart.beating{animation:heartbeat 1.2s ease-in-out 3}
+.hug-title{font-family:'Cairo',sans-serif;font-size:19px;color:var(--deep);margin:14px 0 6px;font-weight:600}
+.hug-desc{color:var(--text-soft);font-size:13px;line-height:1.7;max-width:300px;margin:0 auto 18px}
+.hug-counter{font-size:12px;color:var(--rose);margin-top:12px;font-weight:500;}
+.strength{margin:0 16px 24px;padding:24px 22px;background:#fff;border-radius:18px;border:1px solid rgba(200,151,95,0.1);box-shadow:0 2px 12px rgba(92,61,46,0.04);text-align:center;}
+.strength-label{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:1px;margin-bottom:10px}
+.strength-text{font-family:'Cairo',sans-serif;font-size:20px;color:var(--deep);line-height:1.8;font-weight:600;min-height:60px;transition:opacity 0.3s;}
+.strength-btn{margin-top:14px;background:transparent;border:1px solid rgba(200,151,95,0.2);border-radius:10px;padding:8px 20px;font-size:13px;color:var(--terra);font-family:'Cairo',sans-serif;cursor:pointer;outline:none;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;z-index:2000;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.2);font-family:'Cairo',sans-serif;}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.footer{padding:24px 16px 32px;text-align:center;border-top:1px solid rgba(200,151,95,0.1);margin-top:auto;}
+.footer p{color:var(--text-soft);font-size:11px;line-height:1.8;opacity:0.6}
+.footer .cr{font-size:10px;margin-top:6px;opacity:0.4;color:var(--terra)}
+@media(max-width:400px){.hero h1{font-size:26px}.rit-name{font-size:15px}.pill{font-size:11px;padding:7px 12px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="warm-glow"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+<header class="hero">
+  <div class="hero-icon">🏠</div>
+  <h1>تواصل <span>عن بُعد</span></h1>
+  <p>طقوس تعزيز وتواصل لعائلات المحاربين — لأن الرابط لا يتوقف حتى حين يكبر البُعد</p>
+</header>
+
+<div class="nav">
+  <button class="pill pill-share" onclick="shareApp()">📲 مشاركة</button>
+  <button class="pill pill-fav" id="favBtn" onclick="toggleFavView()">💛 طقوس محفوظة (<span id="favCnt">0</span>)</button>
+</div>
+
+<div class="strength">
+  <div class="strength-label">✨ جملة تعزيز يومية</div>
+  <div class="strength-text" id="strengthTxt"></div>
+  <button class="strength-btn" onclick="newStrength()">جملة جديدة ✨</button>
+</div>
+
+<div class="sec-title"><h2>طقوس التواصل حسب وقت اليوم</h2><p>اختاروا الوقت — وجدوا طقساً يُقرّب</p><div class="line"></div></div>
+
+<div class="time-tabs" id="timeTabs">
+  <button class="t-tab active" data-time="morning" onclick="setTime('morning',this)"><span class="t-icon">🌅</span>صباح</button>
+  <button class="t-tab" data-time="day" onclick="setTime('day',this)"><span class="t-icon">☀️</span>نهار</button>
+  <button class="t-tab" data-time="evening" onclick="setTime('evening',this)"><span class="t-icon">🌙</span>مساء</button>
+  <button class="t-tab" data-time="shabbat" onclick="setTime('shabbat',this)"><span class="t-icon">🕯️</span>عطلة</button>
+  <button class="t-tab" data-time="anytime" onclick="setTime('anytime',this)"><span class="t-icon">💫</span>دائماً</button>
+</div>
+
+<div class="rituals" id="ritualsList"></div>
+
+<div class="candle-section">
+  <div class="candle-wrap">
+    <div class="candle-emoji" id="candleEmoji">🕯️</div>
+    <div class="candle-title">شمعة مشتركة</div>
+    <div class="candle-desc">أشعلوا شمعة معاً — كل طرف من جانبه. نفس الضوء، نفس النية، نفس اللحظة</div>
+    <button class="candle-btn" id="candleBtn" onclick="toggleCandle()">إضاءة الشمعة 🔥</button>
+    <div class="candle-timer" id="candleTimer"></div>
+  </div>
+</div>
+
+<div class="hug-section">
+  <div class="hug-heart" id="hugHeart" onclick="sendHug()">💛</div>
+  <div class="hug-title">عناق عن بُعد</div>
+  <div class="hug-desc">اضغلوا القلب وأرسلوا عناقاً. حتى لو لم يصل جسدياً — النية تصل</div>
+  <div class="hug-counter" id="hugCounter"></div>
+</div>
+
+<div id="favSection" style="display:none">
+  <div class="sec-title"><h2>💛 طقوسي المحفوظة</h2><div class="line"></div></div>
+  <div class="rituals" id="favList"></div>
+  <div style="text-align:center;padding:0 0 20px"><button class="pill pill-fav" onclick="toggleFavView()" style="font-size:14px;padding:10px 24px">← رجوع لكل الطقوس</button></div>
+</div>
+
+<footer class="footer">
+  <p>هذه الأداة مساعدة ولا تُغني عن العلاج المتخصص<br>في ضائقة: *5486 مركز الصمود الوطني</p>
+  <div class="cr">الائتلاف الإسرائيلي للصدمات النفسية (ITC)</div>
+</footer>
+</div>
+
+<div id="pageBottom" style="height:1px"></div>
+
+<script>
+var RITUALS=[
+  {id:"m1",time:"morning",emoji:"🌅",color:"var(--ember)",bg:"rgba(212,145,90,0.08)",name:"صباح الخير المشترك",sub:"طقس بسيط للاستيقاظ يُقرّب بداية اليوم",tags:["دقيقتان","كل الأعمار","يومي"],steps:["في لحظة الاستيقاظ — أرسلوا رسالة صباح الخير قصيرة. لا تحتاج كلمات كبيرة","أضيفوا شيئاً واحداً جيداً تتوقعونه اليوم","الأطفال: اطلبوا منهم رسم شمس صغيرة وتصويرها","حافظوا على الانتظام — الطقس يبني روتين التواصل"],quote:"«الصباح وعد بأن كل يوم يبدأ من جديد — حتى المسافة»"},
+  {id:"m2",time:"morning",emoji:"🎨",color:"var(--rose)",bg:"rgba(194,139,122,0.08)",name:"رسم الصباح",sub:"الأطفال يرسمون شيئاً — ويرسلونه",tags:["٥-١٠ دقائق","أطفال","إبداعي"],steps:["كل صباح يرسم الأطفال رسمة صغيرة — حلم من الليل، رگعة من أمس، أو مجرد فكرة","يُصوّرون ويُرسلون مع جملة: «رسمت لك...»","الوالد يحفظ الرسومات ويردّ برسالة صوتية","عند العودة — يُقيمون 'معرضاً' من كل الرسومات"],quote:"«كل خط على الورقة خيط يربطنا ببعضنا»"},
+  {id:"m3",time:"morning",emoji:"🧸",color:"var(--terra)",bg:"rgba(166,123,91,0.08)",name:"شيء الانتقال",sub:"قميص، دمية أو شيء يحمل الرابط",tags:["لحظة","أطفال صغار","مُهدّئ"],steps:["قبل المغادرة — اتركوا قميصاً يحمل رائحتكم، أو دمية مشتركة","كل صباح يقول الطفل/ة «صباح الخير» للشيء — كأنه يتحدث إليكم","صوّروا اللحظة وشاركوها — هذا يبني روتيناً مُهدّئاً","الوالد يمكنه الإمساك بشيء مقابل (رسم الطفل، رسالة)"],quote:"«المسافة جسدية — الحب موجود في كل شيء نلمسه»"},
+  {id:"d1",time:"day",emoji:"📸",color:"var(--olive)",bg:"rgba(122,139,90,0.08)",name:"صورة اليوم",sub:"مشاركة لحظة واحدة من اليوم — من كل طرف",tags:["دقيقة","كل الأعمار","يومي"],steps:["كل شخص يُصوّر صورة واحدة من يومه — لحظة صغيرة، منظر، طعام، ابتسامة","يُرسل بدون شرح — صورة فقط","في المساء يمكن السؤال: «أخبرني/ي عن صورتك»","مع الوقت ينشأ ألبوم مشترك — قصة متوازية للطرفين"],quote:"«صورة واحدة يومياً تبقي النافذة مفتوحة»"},
+  {id:"d2",time:"day",emoji:"🎵",color:"var(--plum)",bg:"rgba(139,123,165,0.08)",name:"أغنيتنا",sub:"أغنية مشتركة يسمعانها في نفس الوقت",tags:["٣ دقائق","زوجي","مُعبّر"],steps:["اختاروا أغنية ذات معنى مشترك","حددوا موعداً واسمعوها في نفس اللحظة — كل طرف من مكانه","بعدها — أرسلوا كلمة واحدة تعبّر عن شعوركم","يمكن تغيير الأغنية أسبوعياً وبناء قائمة 'تواصل عن بُعد'"],quote:"«الموسيقى لا تعرف المسافة — تصل مباشرةً للقلب»"},
+  {id:"d3",time:"day",emoji:"📝",color:"var(--sky)",bg:"rgba(123,165,194,0.08)",name:"رسالة للقارورة",sub:"نكتب رسالة صغيرة — نفتحها عند اللقاء",tags:["٥ دقائق","شخصي","كل الأعمار"],steps:["كل يوم — اكتبوا جملة واحدة أو ذكرى أو شيء تريدون حكيه عند اللقاء","احفظوها في ورقة، دفتر، أو ملف في الهاتف","لا تُرسلوا! هذا جزء من السحر — ينتظر اللقاء","عند اللقاء — يقرأ كل طرف ما كتب"],quote:"«ما كُتب بمحبة — ينتظر بصبر»"},
+  {id:"e1",time:"evening",emoji:"🌙",color:"var(--plum)",bg:"rgba(139,123,165,0.08)",name:"تصبحون على خير عن بُعد",sub:"طقس نهاية اليوم يُقرّب قبل النوم",tags:["٥ دقائق","عائلي","يومي"],steps:["حددوا موعداً — كل الجميع يعرف أن هذه اللحظة 'لقاء'","مكالمة فيديو قصيرة: كل شخص يحكي شيئاً جيداً من يومه","الأطفال يحكون 'سر الليلة' — جملة يعرفها فقط هم وأبوهم/أمهم","أنهوا بجملة ثابتة: 'تصبحون على خير، نحن معاً حتى من بُعد'"],quote:"«الليل وقت يتجمع فيه القلب — وهناك مكان للجميع»"},
+  {id:"e2",time:"evening",emoji:"📖",color:"var(--terra)",bg:"rgba(166,123,91,0.08)",name:"قصة قبل النوم",sub:"الوالد يقرأ قصة مسجّلة أو مباشرة",tags:["١٠ دقائق","أطفال","سحري"],steps:["الوالد يسجّل نفسه يقرأ قصة — كتاب محبوب للطفل","كل ليلة يسمع الطفل/ة تسجيلاً مختلفاً قبل النوم","يمكن القراءة مباشرة بفيديو — مع التعابير والإيماءات","نصيحة: سجّلوا عدة قصص مسبقاً ليوم لا يوجد فيه إنترنت"],quote:"«صوتك هو الغطاء الذي يُدفّئ من بُعد»"},
+  {id:"e3",time:"evening",emoji:"⭐",color:"var(--sky)",bg:"rgba(123,165,194,0.08)",name:"نجمتنا",sub:"نتطلع لنفس النجمة — كل طرف من مكانه",tags:["دقيقتان","رومانسي","مُهدّئ"],steps:["اختاروا نجمة أو كوكباً لامعاً في السماء","في موعد ثابت — كلاكما تخرجان لتنظرا للسماء","أرسلوا رسالة: 'أراها. أفكر فيك'","النجمة تصبح رمزاً — كل مرة تُرى، تُذكّر بأن الطرف الآخر ينظر أيضاً"],quote:"«تحت نفس السماء — دائماً»"},
+  {id:"s1",time:"shabbat",emoji:"🕯️",color:"var(--gold)",bg:"rgba(200,151,95,0.1)",name:"إضاءة شموع مشتركة",sub:"لحظة نور وهدوء — معاً حتى من بُعد",tags:["٥ دقائق","عائلي","أسبوعي"],steps:["قبل بداية العطلة — تواصلوا بفيديو","كل طرف يُشعل شموعاً — في نفس اللحظة","تصامتوا معاً ٣٠ ثانية بعد الإضاءة — لحظة صمت مشتركة","كل طرف يقول دعاءً قصيراً أو أمنية للأسبوع القادم"],quote:"«نور شمعة واحدة يستطيع إنارة كل المسافة بينهم»"},
+  {id:"s2",time:"shabbat",emoji:"🍽️",color:"var(--olive)",bg:"rgba(122,139,90,0.08)",name:"الكرسي المحجوز",sub:"نحجز مكاناً على الطاولة — لأنه/ها جزء من الوجبة",tags:["وجبة","أطفال","رمزي"],steps:["رتّبوا الطاولة مع كرسي وطبق للوالد في الاحتياط","الأطفال يضعون رسماً أو رسالة بجانب الطبق","في بداية الوجبة — يقولون معاً: 'هذا الكرسي يحجز مكاناً، ونحن نحجز بالحب'","صوّروا الطاولة وأرسلوها"],quote:"«مكان على الطاولة يقول: أنت جزء منّا، دائماً»"},
+  {id:"s3",time:"shabbat",emoji:"🤲",color:"var(--rose)",bg:"rgba(194,139,122,0.08)",name:"بركة عائلية",sub:"كل فرد يُبارك الوالد في الاحتياط",tags:["٣ دقائق","عائلي","مُعبّر"],steps:["بفيديو أو رسالة صوتية — كل فرد من العائلة يُبارك الوالد","البركة: 'أُباركك بـ...' ثم شيء شخصي","الوالد يُبارك كل طفل بالمثل — باسمه وشيء محدد","احفظوا التسجيلات — إنها تصبح كنزاً"],quote:"«البركة حضن يُقال بكلمات»"},
+  {id:"a1",time:"anytime",emoji:"🗺️",color:"var(--olive)",bg:"rgba(122,139,90,0.08)",name:"محور الوقت العائلي",sub:"لوحة كبيرة في البيت تحسب الأيام",tags:["مرة واحدة","أطفال","بصري"],steps:["علّقوا ورقة كبيرة أو لوحة — كل يوم يضعون علامة أو ملصقاً","علّموا أحداثاً مهمة: عيد ميلاد، امتحان، احتفال","الوالد يحصل على صورة اللوحة كل بضعة أيام","عند العودة — يمرّون على اللوحة معاً"],quote:"«كل يوم يمر هو يوم أقرب للعناق القادم»"},
+  {id:"a2",time:"anytime",emoji:"💌",color:"var(--rose)",bg:"rgba(194,139,122,0.08)",name:"جرة الحب",sub:"رسائل صغيرة تنتظر — كل يوم رسالة",tags:["تحضير مسبق","أطفال","مفاجأة"],steps:["قبل المغادرة — اكتبوا ٢٠-٣٠ رسائل صغيرة: كلمات طيبة، نكت، ذكريات، رسوم","ضعوها في جرة زجاجية أو صندوق جميل","كل يوم يسحب الطفل/ة رسالة واحدة — مفاجأة يومية","يمكن عمل العكس: الأطفال يُحضّرون جرة للوالد"],quote:"«كل رسالة قُبلة كُتبت مسبقاً»"},
+  {id:"a3",time:"anytime",emoji:"🎮",color:"var(--sky)",bg:"rgba(123,165,194,0.08)",name:"لعبة عن بُعد",sub:"لعبة مشتركة يمكن لعبها بدون إنترنت ثابت",tags:["١٠ دقائق","مرح","كل الأعمار"],steps:["اختاروا لعبة تعمل بالأدوار: شطرنج بالصور، تيك تاك بالرسائل، ألغاز","كل طرف يُرسل حركته عند تواجد وقت — ليس بالضرورة متزامناً","يمكن أيضاً: '٢٠ سؤالاً' — كل شخص يسأل سؤالاً في اليوم","اللعبة تُنشئ روتين تواصل خفيف وممتع"],quote:"«الضحك هو أقصر جسر بين قلبين»"},
+  {id:"a4",time:"anytime",emoji:"📦",color:"var(--ember)",bg:"rgba(212,145,90,0.08)",name:"طرد من البيت",sub:"طرد صغير بأشياء تُقرّب",tags:["مميز","كل الأعمار","ملموس"],steps:["جهّزوا طرداً صغيراً: رسم من الأطفال، حلوى محبوبة، رسالة، صورة مطبوعة","الأطفال يختارون ما 'يُرسلون' — الفعل نفسه يُقرّب","يمكن إضافة رائحة — عطر على منديل، بسكويت أُعدّ في البيت","الوالد يُرسل بالمثل: ورقة، حجر مثير للاهتمام، شيء من المكان"],quote:"«طرد صغير يحمل في داخله بيتاً كاملاً»"},
+  {id:"a5",time:"anytime",emoji:"🫂",color:"var(--plum)",bg:"rgba(139,123,165,0.08)",name:"دقيقة صمت مشترك",sub:"لحظة صمت واحدة — لنتنفس معاً عن بُعد",tags:["دقيقة","بالغون","مُهدّئ"],steps:["تواصلوا هاتفياً — بدون فيديو، صوت فقط","أغلقوا العينين وتنفسوا معاً — شهيق ٤ ثوانٍ، زفير ٦ ثوانٍ","دقيقة واحدة من الصمت. لا حاجة للكلام — فقط الكون معاً","بعدها — قولوا كلمة واحدة تُعبّر عما شعرتم. هذا يكفي"],quote:"«أحياناً الصمت المشترك يقول أكثر من ألف كلمة»"}
+];
+
+var STRENGTHS=["عائلتنا قوية — حتى حين تتشتت، تبقى متّصلة","كل يوم يمر يُقرّبنا من اللقاء القادم","حبّنا لا يعرف المسافة","نحن فريق — والفريق لا ينكسر من المسافة","أطفالنا يتعلمون منّا معنى الصمود","نحن نحمي بعضنا — كل طرف من جانبه","اللحظات الصغيرة التي نشاركها اليوم ستصبح ذكريات كبيرة","يش بنا قوة أحياناً ننساها — اليوم نُذكّر بها","رابطنا أكبر من أي مسافة جسدية","نحن نفعل أشياء صعبة — ونفعلها معاً","كل عناق افتراضي هو عناق حقيقي","الروتين الذي نبنيه اليوم هو مرساتنا","حتى عن بُعد — نحن بيت بعضنا","حين يكون الأمر صعباً، يكفي التنفس والتذكّر: لسنا وحيدين","الضوء في نهاية الطريق يأتي دائماً — وحتى ذلك الحين، نُضيء لبعضنا"];
+
+var currentTime="morning",favs=new Set(),showingFavs=false,hugCount=0,candleLit=false,candleStart=0,candleInterval=null;
+
+(function init(){
+  try{var s=localStorage.getItem("rit_fav2_ar");if(s)favs=new Set(JSON.parse(s));hugCount=parseInt(localStorage.getItem("hug_cnt2_ar")||"0");}catch(e){}
+  updFavCnt();updHugCounter();newStrength();renderRituals();
+  var h=new Date().getHours();
+  if(h>=5&&h<11)setTime("morning",document.querySelector('[data-time="morning"]'));
+  else if(h>=11&&h<17)setTime("day",document.querySelector('[data-time="day"]'));
+  else setTime("evening",document.querySelector('[data-time="evening"]'));
+})();
+
+function saveFavs(){try{localStorage.setItem("rit_fav2_ar",JSON.stringify([...favs]))}catch(e){}}
+function updFavCnt(){document.getElementById("favCnt").textContent=favs.size}
+function updHugCounter(){document.getElementById("hugCounter").textContent=hugCount>0?"💛 تم إرسال "+hugCount+" عناقاً":"";}
+function newStrength(){var el=document.getElementById("strengthTxt");el.style.opacity=0;setTimeout(function(){el.textContent=STRENGTHS[Math.floor(Math.random()*STRENGTHS.length)];el.style.opacity=1;},300);}
+function setTime(t,btn){
+  currentTime=t;showingFavs=false;
+  document.getElementById("favBtn").classList.remove("on");
+  document.getElementById("favSection").style.display="none";
+  document.querySelectorAll(".t-tab").forEach(function(b){b.classList.remove("active")});
+  if(btn)btn.classList.add("active");
+  renderRituals();
+}
+function renderRituals(){
+  var list=document.getElementById("ritualsList");list.innerHTML="";
+  var items=RITUALS.filter(function(r){return r.time===currentTime;});
+  if(!items.length){list.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-soft);font-size:14px">لا توجد طقوس في هذه الفئة</div>';return}
+  items.forEach(function(r,i){var card=document.createElement("div");card.className="rit-card";card.style.animation="slideUp 0.4s ease "+(i*0.07)+"s both";card.innerHTML=buildCardHTML(r);card.querySelector(".rit-top").onclick=function(){toggleRitCard(card)};list.appendChild(card);});
+}
+function renderFavRituals(){
+  var list=document.getElementById("favList");list.innerHTML="";
+  var items=RITUALS.filter(function(r){return favs.has(r.id);});
+  if(!items.length){list.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-soft);font-size:14px">لم تحفظوا طقوساً بعد. اضغلوا على طقس واختاروا «احفظ لي» 💛</div>';return}
+  items.forEach(function(r,i){var card=document.createElement("div");card.className="rit-card";card.innerHTML=buildCardHTML(r);card.querySelector(".rit-top").onclick=function(){toggleRitCard(card)};list.appendChild(card);});
+}
+function buildCardHTML(r){
+  var isFav=favs.has(r.id);
+  return '<div class="accent" style="background:'+r.color+'"></div>'
+    +'<div class="rit-top"><div class="rit-emoji" style="background:'+r.bg+'">'+r.emoji+'</div>'
+    +'<div class="rit-info"><div class="rit-name">'+r.name+'</div><div class="rit-sub">'+r.sub+'</div>'
+    +'<div class="rit-tags">'+r.tags.map(function(t){return'<span class="rit-tag">'+t+'</span>';}).join('')+'</div></div></div>'
+    +'<div class="rit-body"><ol class="rit-steps">'+r.steps.map(function(s,j){return'<li><span class="step-num">'+(j+1)+'</span><span class="step-txt">'+s+'</span></li>';}).join('')+'</ol>'
+    +'<div class="rit-quote">'+r.quote+'</div>'
+    +'<div class="rit-actions">'
+    +'<button class="'+(isFav?'saved':'')+'" onclick="event.stopPropagation();toggleFavRit(this,\''+r.id+'\')">'+(isFav?'💛 محفوظ':'🤍 احفظ لي')+'</button>'
+    +'<button onclick="event.stopPropagation();copyRitual(\''+r.id+'\',this)">📋 نسخ</button>'
+    +'</div></div>';
+}
+function toggleRitCard(card){var was=card.classList.contains("open");document.querySelectorAll(".rit-card.open").forEach(function(c){c.classList.remove("open")});if(!was){card.classList.add("open");setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"nearest"})},120);}}
+function toggleFavView(){
+  showingFavs=!showingFavs;document.getElementById("favBtn").classList.toggle("on",showingFavs);
+  document.getElementById("favSection").style.display=showingFavs?"block":"none";
+  if(showingFavs){renderFavRituals();document.getElementById("favSection").scrollIntoView({behavior:"smooth"});}
+}
+function toggleFavRit(btn,id){
+  if(favs.has(id)){favs.delete(id);btn.className="";btn.textContent="🤍 احفظ لي";}
+  else{favs.add(id);btn.className="saved";btn.textContent="💛 محفوظ";toast("💛 تم حفظ الطقس!");}
+  updFavCnt();saveFavs();
+}
+function copyRitual(id,btn){
+  var r=RITUALS.find(function(x){return x.id===id;});if(!r)return;
+  var t=r.emoji+' '+r.name+'\n'+r.sub+'\n\n';r.steps.forEach(function(s,i){t+=(i+1)+'. '+s+'\n';});t+='\n'+r.quote;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}
+  btn.textContent="✓ تم النسخ";setTimeout(function(){btn.textContent="📋 نسخ";},1200);
+}
+function shareApp(){
+  var t='🏠 تواصل عن بُعد — طقوس تعزيز لعائلات المحاربين\n\nطقوس يومية بسيطة تساعد على الحفاظ على الرابط العائلي حتى عن بُعد.';
+  if(navigator.share){navigator.share({title:'تواصل عن بُعد',text:t}).catch(function(){});}
+  else{if(navigator.clipboard)navigator.clipboard.writeText(t);toast("📋 تم النسخ!");}
+}
+function toggleCandle(){
+  var btn=document.getElementById("candleBtn"),emoji=document.getElementById("candleEmoji"),timer=document.getElementById("candleTimer");
+  if(candleLit){candleLit=false;clearInterval(candleInterval);btn.textContent="إضاءة الشمعة 🔥";btn.classList.remove("lit");emoji.style.filter="drop-shadow(0 0 20px rgba(255,180,60,0.4))";timer.textContent="";}
+  else{candleLit=true;candleStart=Date.now();btn.textContent="إطفاء الشمعة 🕯️";btn.classList.add("lit");emoji.style.filter="drop-shadow(0 0 40px rgba(255,180,60,0.7))";toast("🕯️ الشمعة مضاءة — خذوا لحظة هدوء");candleInterval=setInterval(function(){var s=Math.floor((Date.now()-candleStart)/1000);var m=Math.floor(s/60);var sec=s%60;timer.textContent="⏱ "+m+":"+(sec<10?"0":"")+sec+" دقائق من النور";},1000);}
+}
+function sendHug(){
+  var h=document.getElementById("hugHeart");h.classList.remove("beating");void h.offsetWidth;h.classList.add("beating");
+  hugCount++;try{localStorage.setItem("hug_cnt2_ar",hugCount)}catch(e){}
+  updHugCounter();toast("💛 تم إرسال العناق!");
+}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
+</script>
+</body>
+</html>
